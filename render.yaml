@@ -1,6 +1,22 @@
 services:
+  # Backend Web Service on Render
   - type: web
-    name: inheritnext
+    name: inheritnext-backend
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production
+
+  # Static Web Service for Frontend on Render (Optional if deploying frontend on Vercel)
+  - type: web
+    name: inheritnext-frontend
     env: static
     buildCommand: npm run build
     staticPublishPath: ./dist
