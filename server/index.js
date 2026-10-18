@@ -130,13 +130,7 @@ const checkCircuitBreaker = (req, res, next) => {
   next();
 };
 
-app.use(checkCircuitBreaker);
-
-// ==========================================
-// ROUTES & ENDPOINTS
-// ==========================================
-
-// 1. Healthcheck
+// 1. Healthcheck (placed before circuit breaker middleware to ensure Render health probe succeeds)
 app.get("/api/health", (req, res) => {
   const db = readDb();
   res.json({
@@ -149,6 +143,8 @@ app.get("/api/health", (req, res) => {
     vault_status: db.vault?.status || "Active",
   });
 });
+
+app.use(checkCircuitBreaker);
 
 // 2. Auth Endpoints
 app.post("/api/auth/login", (req, res) => {
@@ -411,9 +407,9 @@ app.get("/api/admin/audit-logs", (req, res) => {
 });
 
 // Start listening
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`=======================================================`);
   console.log(`InheritNext Backend Node running on Render Port ${PORT}`);
-  console.log(`Health Check Endpoint: http://localhost:${PORT}/api/health`);
+  console.log(`Health Check Endpoint: http://0.0.0.0:${PORT}/api/health`);
   console.log(`=======================================================`);
 });
