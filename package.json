@@ -1,0 +1,23 @@
+{
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=7.0.0"
+  },
+  "name": "InheritNext",
+  "scripts": {
+    "dev": "npm run dev --workspace=src/InheritNext_frontend",
+    "build": "npm run build --workspaces --if-present && mkdir -p dist && cp -r src/InheritNext_frontend/dist/* dist/ 2>/dev/null || true",
+    "prebuild": "npm run prebuild --workspaces --if-present",
+    "pretest": "npm run prebuild --workspaces --if-present",
+    "start": "npm start --workspaces --if-present",
+    "preview": "npm run preview --workspace=src/InheritNext_frontend",
+    "test": "npm test --workspaces --if-present",
+    "generate": "cd src/InheritNext_frontend && npm run generate",
+    "lint": "npm run build"
+  },
+  "type": "module",
+  "workspaces": [
+    "src/InheritNext_frontend"
+  ]
+}
+
